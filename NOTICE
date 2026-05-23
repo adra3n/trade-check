@@ -1,0 +1,30 @@
+trade-check
+Copyright 2026 adra3n
+
+This product includes software developed by Tauric Research as the
+"TradingAgents" framework — https://github.com/TauricResearch/TradingAgents —
+which is licensed under the Apache License, Version 2.0. A copy of the
+Apache License is included in the LICENSE file at the root of this repository.
+
+Substantial modifications introduced in trade-check on top of the upstream
+TradingAgents framework include:
+
+  - A Streamlit dashboard (streamlit_app.py) as the primary user surface
+  - A unified SQLite persistence layer (tradingagents_ui/) that both the UI
+    and the CLI write to, so runs from either surface appear in the same
+    history view
+  - In-process APScheduler integration for cron-style recurring scans
+  - Checkpoint/resume in the UI: failed runs can be resumed from the last
+    LangGraph checkpoint with one click
+  - Live token-count display during a run, persisted alongside each analysis
+  - Per-analyst Markdown export — one .md file per analyst / debate / decision,
+    bundled as a downloadable .zip
+  - Watchlists, presets, cache reuse keyed on (ticker, date, config_hash)
+  - Cost estimation per run plus a styled PDF / JSON / Markdown export pipeline
+  - Multi-language UI (English + Turkish)
+  - Rebranding: package renamed to trade-check, data directory moved from
+    ~/.tradingagents to ~/.trade-check (override with TRADE_CHECK_HOME)
+
+The underlying multi-agent trading framework — its analyst / researcher /
+trader / risk graph, agent prompts, and provider abstractions — remains the
+work of the upstream Tauric Research project. See LICENSE for terms.
